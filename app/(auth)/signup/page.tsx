@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Reads the session, so it must not be prerendered at build time.
+export const dynamic = "force-dynamic";
+
 export default async function SignupPage() {
   const user = await getCurrentUser();
   if (user) redirect(user.role === "admin" ? "/admin" : "/account");

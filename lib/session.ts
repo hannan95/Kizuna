@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 import { resolveRole, type Role } from "@/lib/roles";
 
 export type SessionUser = {
@@ -41,7 +41,7 @@ function toSessionUser(user: Record<string, unknown>): SessionUser {
 
 /** One session lookup per request, shared by every component. */
 export const getSession = cache(async () => {
-  return auth.api.getSession({ headers: await headers() });
+  return getAuth().api.getSession({ headers: await headers() });
 });
 
 /** Current user, or null. Role is resolved with ADMIN_EMAILS included. */

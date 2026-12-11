@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Reads the session, so it must not be prerendered at build time.
+export const dynamic = "force-dynamic";
+
 type SearchParams = Promise<{ next?: string; reset?: string; verified?: string }>;
 
 export default async function LoginPage({ searchParams }: { searchParams: SearchParams }) {
