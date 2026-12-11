@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — burgundy, soft pink, white */
+  --color-burgundy: #82072b;
+  --color-burgundy-strong: #6a0523;
+  --color-burgundy-deep: #4b0317;
+  --color-pink: #ffcee7;
+  --color-pink-soft: #ffe4f1;
+  --color-pink-mist: #fff5fa;
+  --color-pink-strong: #f4a6cb;
+  --color-ink: #38091a;
+  --color-cream: #fffafc;
+
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-logo-face), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  --shadow-soft: 0 20px 60px -32px rgb(130 7 43 / 0.45);
+  --shadow-lift: 0 30px 60px -30px rgb(130 7 43 / 0.35);
+  --shadow-chip: 0 8px 24px -14px rgb(130 7 43 / 0.5);
+
+  --radius-charm: 1.75rem;
+
+  --ease-charm: cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-pink);
+    color: var(--color-burgundy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-burgundy);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* --- Scroll reveal -------------------------------------------------------
+   Elements render visible by default (no-JS safe). The component only sets
+   data-reveal="pending" after mount when motion is allowed and the element is
+   below the fold, then switches to "shown" so the transition animates in. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  .reveal[data-reveal="shown"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 800ms var(--ease-charm),
+      transform 800ms var(--ease-charm);
+  }
+
+  .hero-rise {
+    animation: kizuna-rise 900ms var(--ease-charm) both;
+  }
+
+  .hero-rise-late {
+    animation: kizuna-rise 900ms var(--ease-charm) 140ms both;
+  }
+
+  .hero-rise-later {
+    animation: kizuna-rise 900ms var(--ease-charm) 260ms both;
+  }
+
+  .pop-in {
+    animation: kizuna-pop 520ms var(--ease-charm) both;
+  }
+}
+
+.twinkle {
+  animation: kizuna-twinkle 7s ease-in-out infinite;
+}
+
+.twinkle-slow {
+  animation: kizuna-twinkle 11s ease-in-out infinite;
+}
+
+.drift {
+  animation: kizuna-drift 12s ease-in-out infinite;
+}
+
+@keyframes kizuna-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kizuna-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kizuna-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes kizuna-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-4deg);
+  }
+}
+
+/* Soft grain-free radial glow used behind the hero */
+.hero-glow {
+  background:
+    radial-gradient(60% 45% at 50% 8%, rgb(255 255 255 / 0.9), transparent 70%),
+    radial-gradient(38% 34% at 12% 30%, rgb(244 166 203 / 0.35), transparent 70%),
+    radial-gradient(42% 38% at 86% 18%, rgb(255 255 255 / 0.75), transparent 70%);
+}

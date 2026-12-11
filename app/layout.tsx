@@ -1,0 +1,84 @@
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Jost } from "next/font/google";
+
+import "./globals.css";
+import { CartProvider } from "@/components/cart/cart-provider";
+import { brand } from "@/config/brand";
+
+const jost = Jost({
+  subsets: ["latin"],
+  variable: "--font-jost",
+  display: "swap",
+});
+
+/**
+ * Placeholder display face for the wordmark until the licensed Tropika file
+ * arrives. To switch: drop the font in public/fonts and replace this with
+ * next/font/local, then update --font-display in app/globals.css.
+ */
+const logoFace = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-logo-face",
+  display: "swap",
+});
+
+const title = "Kizuna | Italian Charm Bracelets, Coming Soon";
+const description =
+  "Kizuna is a new house of Italian charm bracelets — modular links you collect one memory at a time. Join the waitlist for first access, a launch discount and first pick of new charms.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(brand.siteUrl),
+  title: {
+    default: title,
+    template: `%s | ${brand.name}`,
+  },
+  description,
+  applicationName: brand.name,
+  keywords: [
+    "Kizuna",
+    "Italian charm bracelets",
+    "charm bracelet",
+    "modular charms",
+    "silver charms",
+    "rose gold charms",
+    "UAE jewellery",
+  ],
+  authors: [{ name: brand.name }],
+  creator: brand.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: brand.name,
+    locale: "en_AE",
+    url: "/",
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffcee7",
+  colorScheme: "light",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${jost.variable} ${logoFace.variable}`}>
+      <body className="min-h-dvh bg-pink text-burgundy antialiased">
+        <CartProvider>{children}</CartProvider>
+      </body>
+    </html>
+  );
+}

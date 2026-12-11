@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kizuna">
+  <rect width="64" height="64" rx="16" fill="#82072b" />
+  <g fill="#ffcee7" transform="translate(8 8) scale(2)">
+    <path d="M12 2c.9 4.7 2.3 6.1 7 7-4.7.9-6.1 2.3-7 7-.9-4.7-2.3-6.1-7-7 4.7-.9 6.1-2.3 7-7Z" />
+    <path d="M19 15c.4 2 1 2.6 3 3-2 .4-2.6 1-3 3-.4-2-1-2.6-3-3 2-.4 2.6-1 3-3Z" opacity=".7" />
+  </g>
+</svg>
