@@ -14,6 +14,44 @@ import { isAdminEmail } from "@/lib/roles";
 const siteUrl = process.env.BETTER_AUTH_URL ?? brand.siteUrl;
 
 /**
+ * Addresses the site is allowed to sign people in from.
+ *
+ * Better Auth answers "Invalid origin" when the browser's Origin header is not
+ * the base URL. Vercel gives every deployment its own address
+ * (VERCEL_URL), so those must be trusted too or sign-up fails in production.
+ */
+function trustedOrigins(): string[] {
+  const candidates = [
+    siteUrl,
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_URL,
+  ];
+
+  const origins = new Set<string>();
+
+  for (const value of candidates) {
+    if (!value) continue;
+
+    const withScheme = /^https?:\/\//.test(value) ? value : `https://${value}`;
+
+    try {
+      origins.add(new URL(withScheme).origin);
+    } catch {
+      console.warn(`[auth] ignoring an unreadable site address: ${value}`);
+    }
+  }
+
+  if (process.env.NODE_ENV !== "production") {
+    origins.add("http://127.0.0.1:3000");
+    origins.add("http://localhost:3000");
+  }
+
+  return [...origins];
+}
+
+/**
  * Better Auth server instance.
  *
  * - Drizzle adapter on the same Neon connection as the waitlist.
@@ -27,7 +65,7 @@ function createAuth() {
     appName: brand.name,
     baseURL: siteUrl,
     secret: process.env.BETTER_AUTH_SECRET,
-    trustedOrigins: [siteUrl, "http://127.0.0.1:3000", "http://localhost:3000"],
+    trustedOrigins: trustedOrigins(),
 
     database: drizzleAdapter(getDb(), {
       provider: "pg",

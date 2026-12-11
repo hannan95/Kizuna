@@ -37,7 +37,7 @@ Node 20+ is required.
 | `RESEND_API_KEY` | no | Welcome, verification and password-reset emails. When empty, signups still succeed and the link is printed in the server log. |
 | `RESEND_FROM` | no | Verified sender, e.g. `Kizuna <hello@yourdomain.com>`. Without a verified domain Resend only delivers to your own account address. |
 | `BETTER_AUTH_SECRET` | yes | Signs session cookies and tokens. Long random string. |
-| `BETTER_AUTH_URL` | yes | Public site URL; must match the address people sign in from. |
+| `BETTER_AUTH_URL` | yes | Public site URL; must match the address people sign in from. Vercel's own deployment addresses are trusted automatically, so a difference does not break sign-in. |
 | `ADMIN_EMAILS` | yes | Comma-separated addresses that are always admins. The first admin is created this way. |
 | `BLOB_READ_WRITE_TOKEN` | no | Product photo uploads from the admin (Vercel Blob). Without it, paste an image address instead. |
 
@@ -186,6 +186,9 @@ All brand copy, the Instagram handle and the contact email live in
    or from a one-off job — migrations are not run automatically on deploy.
 5. Deploy, then verify `/`, a signup, `/admin` and the CSV export. Set
    `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` to the production domain.
+   Sign-in accepts the production domain, `NEXT_PUBLIC_SITE_URL` and the Vercel
+   deployment addresses (`VERCEL_URL`, `VERCEL_BRANCH_URL`,
+   `VERCEL_PROJECT_PRODUCTION_URL`). Any other address gets "Invalid origin".
 
 On Vercel the waitlist rate limiter is per serverless instance; see the note
 above if you need a strict global limit.
