@@ -146,10 +146,11 @@ is first-party on Vercel, needs no extra account, and returns a CDN URL that
 JPEG, PNG, WebP or AVIF under 5 MB and are admin-only. Without a token, paste an
 image address instead.
 
-To use the licensed **Tropika** wordmark font, drop the file at
-`public/fonts/tropika.woff2`, switch `app/layout.tsx` to `next/font/local`, and
-update `--font-display` in `app/globals.css`. Until then the wordmark uses
-Cormorant Garamond as a placeholder display face.
+Fonts are self-hosted in `app/fonts` and loaded with `next/font/local`, so the
+build never downloads from Google. To use the licensed **Tropika** wordmark
+font, put the file in `app/fonts` and add it to the `logoFace` source list in
+`app/layout.tsx`. Until then the wordmark uses Cormorant Garamond as a
+placeholder display face.
 
 ## Project structure
 

@@ -1,12 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import localFont from "next/font/local";
 
 import "./globals.css";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { brand } from "@/config/brand";
 
-const jost = Jost({
-  subsets: ["latin"],
+/**
+ * Fonts are served from app/fonts instead of next/font/google so the build
+ * never needs to download from Google. Both files are the latin subset of the
+ * variable fonts (weight range 100–900 and 300–700).
+ */
+const jost = localFont({
+  src: "./fonts/jost-latin.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-jost",
   display: "swap",
 });
@@ -16,10 +23,19 @@ const jost = Jost({
  * arrives. To switch: drop the font in public/fonts and replace this with
  * next/font/local, then update --font-display in app/globals.css.
  */
-const logoFace = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const logoFace = localFont({
+  src: [
+    {
+      path: "./fonts/cormorant-garamond-latin.woff2",
+      weight: "300 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/cormorant-garamond-italic-latin.woff2",
+      weight: "300 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-logo-face",
   display: "swap",
 });
