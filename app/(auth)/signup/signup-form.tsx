@@ -12,7 +12,11 @@ import { signupSchema, toFormErrors } from "@/lib/validation";
 
 type Errors = Record<string, string>;
 
-export function SignupForm() {
+export function SignupForm({
+  requireEmailVerification,
+}: {
+  requireEmailVerification: boolean;
+}) {
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string | null>(null);
@@ -65,6 +69,14 @@ export function SignupForm() {
       }
 
       setMessage(error.message || "We could not create your account. Please try again.");
+      return;
+    }
+
+    // Without the confirmation step, Better Auth signs the new account in
+    // straight away, so go to the account page.
+    if (!requireEmailVerification) {
+      router.push("/account");
+      router.refresh();
       return;
     }
 

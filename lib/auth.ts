@@ -1,10 +1,12 @@
 import { eq } from "drizzle-orm";
 import { betterAuth } from "better-auth";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins";
 
 import { brand } from "@/config/brand";
+import { emailVerificationRequiredForAll, requiresEmailVerification } from "@/lib/auth-policy";
 import * as authSchema from "@/db/auth-schema";
 import { waitlist } from "@/db/schema";
 import { getDb } from "@/lib/db";
@@ -55,7 +57,8 @@ function trustedOrigins(): string[] {
  * Better Auth server instance.
  *
  * - Drizzle adapter on the same Neon connection as the waitlist.
- * - Email + password with a required verified email.
+ * - Email + password. Only the admin must confirm its address; see
+ *   lib/auth-policy.ts. Customers sign in straight after sign-up.
  * - The admin plugin supplies roles and account banning; "admin" is the only
  *   privileged role and ADMIN_EMAILS bootstraps the first admin account.
  * - nextCookies() must stay last so server actions can set session cookies.
@@ -87,7 +90,9 @@ function createAuth() {
       enabled: true,
       minPasswordLength: 8,
       maxPasswordLength: 128,
-      requireEmailVerification: true,
+      // Never block sign-in here: the rule is per address (admin only), so it
+      // is enforced in the hooks below instead.
+      requireEmailVerification: false,
       resetPasswordTokenExpiresIn: 60 * 60,
       sendResetPassword: async ({ user, url }) => {
         await sendPasswordResetEmail({ to: user.email, name: user.name, url });
@@ -99,8 +104,37 @@ function createAuth() {
       autoSignInAfterVerification: true,
       expiresIn: 60 * 60,
       sendVerificationEmail: async ({ user, url }) => {
+        // Only the admin gets a link. A customer address cannot receive mail
+        // until a sender domain is verified in Resend.
+        if (!requiresEmailVerification(user.email)) {
+          console.info(`[email] no confirmation link needed for ${user.email}`);
+          return;
+        }
+
         await sendVerificationEmail({ to: user.email, name: user.name, url });
       },
+    },
+
+    hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== "/sign-in/email") return;
+
+        const email = typeof ctx.body?.email === "string" ? ctx.body.email : null;
+        if (!email || !requiresEmailVerification(email)) return;
+
+        const [account] = await getDb()
+          .select({ emailVerified: authSchema.user.emailVerified })
+          .from(authSchema.user)
+          .where(eq(authSchema.user.email, email.trim().toLowerCase()))
+          .limit(1);
+
+        if (account && !account.emailVerified) {
+          throw new APIError("FORBIDDEN", {
+            code: "EMAIL_NOT_VERIFIED",
+            message: "Confirm your email address before you sign in.",
+          });
+        }
+      }),
     },
 
     rateLimit: {
@@ -120,6 +154,10 @@ function createAuth() {
           }),
           // Link an existing waitlist signup to the new account by email.
           after: async (newUser) => {
+            if (requiresEmailVerification(newUser.email)) {
+              console.info(`[auth] admin account ${newUser.email} still needs email confirmation`);
+            }
+
             try {
               await getDb()
                 .update(waitlist)
