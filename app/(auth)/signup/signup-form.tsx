@@ -12,17 +12,11 @@ import { signupSchema, toFormErrors } from "@/lib/validation";
 
 type Errors = Record<string, string>;
 
-export function SignupForm({
-  requireEmailVerification,
-}: {
-  requireEmailVerification: boolean;
-}) {
+export function SignupForm() {
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [done, setDone] = useState<string | null>(null);
-  const [resent, setResent] = useState(false);
   const [values, setValues] = useState({
     name: "",
     email: "",
@@ -72,52 +66,10 @@ export function SignupForm({
       return;
     }
 
-    // Without the confirmation step, Better Auth signs the new account in
-    // straight away, so go to the account page.
-    if (!requireEmailVerification) {
-      router.push("/account");
-      router.refresh();
-      return;
-    }
-
-    setDone(parsed.data.email);
+    // No confirmation step for a customer: Better Auth signs the new account
+    // in straight away, so go to the account page.
+    router.push("/account");
     router.refresh();
-  }
-
-  if (done) {
-    return (
-      <div role="status" aria-live="polite" className="pop-in text-center">
-        <span aria-hidden="true" className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-pink text-2xl">
-          💌
-        </span>
-        <h2 className="mt-5 font-display text-2xl leading-tight text-burgundy">Confirm your email</h2>
-        <p className="mt-3 text-[13px] leading-relaxed text-burgundy/70">
-          We sent a link to <strong className="font-medium text-burgundy">{done}</strong>. Open
-          it within one hour to finish setting up your account.
-        </p>
-        <button
-          type="button"
-          onClick={async () => {
-            setResent(false);
-            await authClient.sendVerificationEmail({ email: done, callbackURL: "/account" });
-            setResent(true);
-          }}
-          className={cn(buttonStyles({ variant: "ghost", size: "sm" }), "mt-5")}
-        >
-          {resent ? "Link sent again" : "Send the link again"}
-        </button>
-        <p className="mt-4 text-[12px] text-burgundy/55">
-          Wrong address?{" "}
-          <button
-            type="button"
-            onClick={() => setDone(null)}
-            className="underline decoration-burgundy/25 underline-offset-4"
-          >
-            Change it
-          </button>
-        </p>
-      </div>
-    );
   }
 
   return (

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { emailVerificationRequiredForAll } from "@/lib/auth-policy";
 import { getCurrentUser } from "@/lib/session";
 
 import { SignupForm } from "./signup-form";
@@ -26,7 +25,7 @@ export default async function SignupPage() {
       </p>
 
       <div className="mt-6">
-        <SignupForm requireEmailVerification={emailVerificationRequiredForAll} />
+        <SignupForm />
       </div>
     </>
   );

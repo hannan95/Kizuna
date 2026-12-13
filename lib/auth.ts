@@ -6,7 +6,7 @@ import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins";
 
 import { brand } from "@/config/brand";
-import { emailVerificationRequiredForAll, requiresEmailVerification } from "@/lib/auth-policy";
+import { requiresEmailVerification } from "@/lib/auth-policy";
 import * as authSchema from "@/db/auth-schema";
 import { waitlist } from "@/db/schema";
 import { getDb } from "@/lib/db";
