@@ -11,12 +11,16 @@ export async function POST(request: Request) {
   const unauthorized = await assertAdminApi();
   if (unauthorized) return unauthorized;
 
+  // A new Vercel Blob store connects to the project with OIDC (BLOB_STORE_ID),
+  // so the long-lived read-write token is optional. Pass it only when it exists.
   const token = process.env.BLOB_READ_WRITE_TOKEN;
-  if (!token) {
+  const hasStore = Boolean(process.env.BLOB_STORE_ID);
+
+  if (!token && !hasStore) {
     return Response.json(
       {
         error:
-          "Image uploads need a Vercel Blob token. Add BLOB_READ_WRITE_TOKEN to .env.local, or paste an image address instead.",
+          "Image uploads need a Vercel Blob store. Create one in Vercel and connect it to this project, or paste an image address instead.",
       },
       { status: 503 },
     );
@@ -46,7 +50,7 @@ export async function POST(request: Request) {
   try {
     const blob = await put(`products/${Date.now()}-${safeName || "charm.webp"}`, file, {
       access: "public",
-      token,
+      ...(token ? { token } : {}),
       addRandomSuffix: true,
     });
 

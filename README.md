@@ -39,7 +39,8 @@ Node 20+ is required.
 | `BETTER_AUTH_SECRET` | yes | Signs session cookies and tokens. Long random string. |
 | `BETTER_AUTH_URL` | yes | Public site URL; must match the address people sign in from. Vercel's own deployment addresses are trusted automatically, so a difference does not break sign-in. |
 | `ADMIN_EMAILS` | yes | Comma-separated addresses that are always admins. The first admin is created this way. |
-| `BLOB_READ_WRITE_TOKEN` | no | Product photo uploads from the admin (Vercel Blob). Without it, paste an image address instead. |
+| `BLOB_STORE_ID` | no | Product photo uploads from the admin. A Vercel Blob store connected to the project sets this; on Vercel it is the only value uploads need. |
+| `BLOB_READ_WRITE_TOKEN` | no | The long-lived Blob token, for uploads from outside Vercel (local dev). Not needed in production when the store is connected with OIDC. Without either value, paste an image address instead. |
 
 Generate a secret:
 
@@ -145,9 +146,12 @@ them to WebP under `public/images/` and writes `public/images/manifest.json`.
 
 The admin product form uploads new photos to **Vercel Blob** (chosen because it
 is first-party on Vercel, needs no extra account, and returns a CDN URL that
-`next/image` can optimise). Set `BLOB_READ_WRITE_TOKEN`. Uploads are limited to
-JPEG, PNG, WebP or AVIF under 5 MB and are admin-only. Without a token, paste an
-image address instead.
+`next/image` can optimise). Create a **Public** Blob store and connect it to the
+project: Vercel then adds `BLOB_STORE_ID` and a short-lived OIDC token, so no
+long-lived secret is needed. For local uploads, run `vercel env pull`, or add a
+read-write token as `BLOB_READ_WRITE_TOKEN`. Uploads are limited to JPEG, PNG,
+WebP or AVIF under 5 MB and are admin-only. Without a store, paste an image
+address instead.
 
 Fonts are self-hosted in `app/fonts` and loaded with `next/font/local`, so the
 build never downloads from Google. To use the licensed **Tropika** wordmark
