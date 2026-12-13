@@ -113,9 +113,12 @@ Sign up, sign in, email verification and password reset live under
 
 ## Cart
 
-The bag is client-side only and stored in `localStorage` (`kizuna-cart-v1`).
-`CartProvider` lives in the root layout, so the header bag and the drawer share
-one state. Rewards: 3 charms = free charm pouch, 6 = free bracelet base, 12 =
+The bag is client-side only and stored in `localStorage`, one entry for each
+account (`kizuna-cart-v2:<user id>`), plus `kizuna-cart-v2:guest` for visitors who
+are not signed in. `CartProvider` lives in the root layout, so the header bag and
+the drawer share one state. When the session changes, the provider loads the bag
+of the new account, so another person never sees your charms. Signing out shows
+the empty guest bag, and your own bag comes back the next time you sign in. Rewards: 3 charms = free charm pouch, 6 = free bracelet base, 12 =
 free UAE delivery. Checkout and payments are Phase 3, so the drawer stops at a
 "coming soon" button.
 
