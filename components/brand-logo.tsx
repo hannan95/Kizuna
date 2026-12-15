@@ -35,7 +35,7 @@ export function BrandLogo({
       />
       {withTagline ? (
         <span className="mt-2 text-[9px] uppercase tracking-[0.3em] text-burgundy/50">
-          Italian charm bracelets
+          {brand.tagline}
         </span>
       ) : null}
     </span>

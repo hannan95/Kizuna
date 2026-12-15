@@ -33,7 +33,7 @@ export const waitlistFormSchema = z.object({
     })
     .refine(
       (handle) => handle === undefined || /^[a-zA-Z0-9._]{1,30}$/.test(handle),
-      "Use a valid Instagram handle, for example @kizuna.charms",
+      "Use a valid Instagram handle, for example @shopkizuna.ae",
     ),
 });
 

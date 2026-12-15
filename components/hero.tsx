@@ -79,8 +79,8 @@ export function Hero() {
             </p>
 
             <h1 className="hero-rise-late mt-7 font-display text-[clamp(2.6rem,8.2vw,5.1rem)] font-normal leading-[1.02] tracking-[-0.01em] text-burgundy">
-              Charms for the bonds
-              <span className="block italic">that stay with you.</span>
+              Keep the
+              <span className="block italic">connection.</span>
             </h1>
 
             <p className="hero-rise-later mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-burgundy/80 sm:text-base">

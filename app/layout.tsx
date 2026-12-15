@@ -40,9 +40,9 @@ const logoFace = localFont({
   display: "swap",
 });
 
-const title = "Kizuna | Italian Charm Bracelets, Coming Soon";
+const title = "Kizuna | Jewellery, Coming Soon";
 const description =
-  "Kizuna is a new house of Italian charm bracelets — modular links you collect one memory at a time. Join the waitlist for first access, a launch discount and first pick of new charms.";
+  "Kizuna is a new jewellery house — keep the connection with charm bracelets, pendants, watches and bracelets, chosen one piece at a time. Join the waitlist for first access, a launch discount and first pick of new pieces.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.siteUrl),
@@ -56,6 +56,8 @@ export const metadata: Metadata = {
     "Kizuna",
     "Italian charm bracelets",
     "charm bracelet",
+    "pendants",
+    "watches",
     "modular charms",
     "silver charms",
     "rose gold charms",

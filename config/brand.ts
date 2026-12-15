@@ -8,14 +8,15 @@ export const brand = {
   meaning: "bond, connection",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kizuna.example",
 
-  instagramHandle: "@kizuna.charms",
-  instagramUrl: "https://instagram.com/kizuna.charms",
+  instagramHandle: "@shopkizuna.ae",
+  instagramUrl: "https://instagram.com/shopkizuna.ae",
   contactEmail: "hello@kizuna.example",
 
   comingSoonLabel: "Coming Soon",
-  headline: "Charms for the bonds that stay with you.",
+  tagline: "Keep the connection.",
+  headline: "Keep the connection.",
   intro:
-    "Kizuna is a new house of Italian charm bracelets — modular links you collect one memory at a time. Join the list and be first through the door when we launch.",
+    "Kizuna is a new jewellery house — charm bracelets, pendants, watches and bracelets, chosen one piece at a time. Join the list and be first through the door when we launch.",
 
   preview: [
     {
@@ -73,7 +74,7 @@ export const brand = {
   },
 
   footer: {
-    note: "Italian charm bracelets, made to be collected.",
+    note: "Charms, pendants, watches and bracelets, made to be collected.",
   },
 } as const;
 
